@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b50">
+  <title>RUSTSCAN AI SUPER</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <div class="logo">📄</div>
+      <div><h2>RUSTSCAN AI</h2><small>SMART DOCUMENT SCANNER</small></div>
+    </div>
+    <span class="offline">● SIAP DIGUNAKAN</span>
+  </header>
+
+  <main>
+    <section class="welcome">
+      <h1>Halo, Rustam!</h1>
+      <p>Scan, simpan, dan kelola dokumen dengan mudah.</p>
+    </section>
+
+    <section class="main-scan">
+      <div class="scan-icon">📷</div>
+      <h2>Scan Dokumen Baru</h2>
+      <p>Ambil foto dokumen atau pilih gambar dari galeri HP.</p>
+      <button class="btn-primary" onclick="openScanner()">MULAI SCAN</button>
+      <button class="btn-secondary" onclick="openGallery()">PILIH DARI GALERI</button>
+    </section>
+
+    <section class="menu-grid">
+      <button class="menu-card" onclick="showDocuments()"><span>📁</span><h3>Dokumen Saya</h3><small>Dokumen tersimpan</small></button>
+      <button class="menu-card" onclick="showPDF()"><span>📄</span><h3>PDF Manager</h3><small>Ekspor dokumen ke PDF</small></button>
+      <button class="menu-card" onclick="showOCR()"><span>🔤</span><h3>OCR TEXT</h3><small>Gambar menjadi teks</small></button>
+      <button class="menu-card" onclick="showWord()"><span>📝</span><h3>WORD</h3><small>Ekspor teks ke Word</small></button>
+      <button class="menu-card" onclick="showExcel()"><span>📊</span><h3>EXCEL</h3><small>Ekspor tabel</small></button>
+      <button class="menu-card" onclick="showAbout()"><span>⚙️</span><h3>Informasi</h3><small>Tentang aplikasi</small></button>
+    </section>
+
+    <section class="storage">
+      <h3>📦 Penyimpanan Dokumen</h3>
+      <p id="documentCount">Memuat dokumen...</p>
+      <div id="documentList" class="document-list"></div>
+    </section>
+  </main>
+
+  <input type="file" id="galleryInput" accept="image/*" hidden>
+  <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden>
+
+  <footer>RUSTSCAN AI SUPER V1.0<br>HAK CIPTA RUSTAM, S.E.</footer>
+
+  <script src="scanner.js"></script>
+  <script src="pdf.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

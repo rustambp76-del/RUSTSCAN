@@ -1,0 +1,9 @@
+{
+  "name": "RUSTSCAN AI SUPER",
+  "short_name": "RUSTSCAN",
+  "description": "Pemindai dokumen offline",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#102b50"
+}
