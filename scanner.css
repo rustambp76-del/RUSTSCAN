@@ -1,20 +1,17 @@
-
 #rsEditor{display:none;position:fixed;inset:0;z-index:99999;background:#0b1728;color:#fff;overflow:auto;padding:12px;touch-action:pan-y}
 #rsEditor.visible{display:flex;flex-direction:column}
 .rs-top{display:flex;align-items:center;gap:12px;padding:6px 2px 14px}
 .rs-top b{display:block;font-size:14px}.rs-top small{display:block;color:#cbd5e1;font-size:11px;margin-top:4px}
-#rsClose{width:38px;height:38px;border:0;border-radius:50%;background:#26384f;color:#fff;font-size:20px}
-.rs-stage{position:relative;width:100%;max-width:760px;min-height:220px;margin:auto;display:flex;align-items:center;justify-content:center;background:#020617;line-height:0;touch-action:none}
-#rsCanvasWrap{display:flex;align-items:center;justify-content:center;max-width:100%;max-height:62vh}
-#rsSourceCanvas{display:block;max-width:100%;max-height:62vh}
-#rsOverlay{position:absolute;inset:0;margin:auto;overflow:visible;touch-action:none}
-#rsPoly{fill:#22c55e25;stroke:#4ade80;stroke-width:2.5;vector-effect:non-scaling-stroke}
-#rsOverlay circle{fill:#fff;stroke:#16a34a;stroke-width:3;vector-effect:non-scaling-stroke;touch-action:none}
+#rsClose{width:40px;height:40px;border:0;border-radius:50%;background:#26384f;color:#fff;font-size:20px}
+.rs-stage{position:relative;width:100%;max-width:760px;min-height:240px;margin:auto;display:flex;align-items:center;justify-content:center;background:#020617;line-height:0;touch-action:none}
+#rsCanvas{display:block;max-width:100%;max-height:55vh}
+#rsOverlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:visible;touch-action:none}
+#rsPolygon{fill:#22c55e25;stroke:#4ade80;stroke-width:3;vector-effect:non-scaling-stroke}
+#rsOverlay circle{fill:#fff;stroke:#16a34a;stroke-width:4;vector-effect:non-scaling-stroke;touch-action:none}
 .rs-filters{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;max-width:760px;margin:14px auto 0}
-.rs-filters button{padding:10px 2px;border:1px solid #475569;border-radius:9px;background:#1e293b;color:#fff;font-size:11px}
+.rs-filters button{padding:11px 2px;border:1px solid #475569;border-radius:9px;background:#1e293b;color:#fff;font-size:11px}
 .rs-filters button.selected{background:#dbeafe;color:#102b50;font-weight:bold}
 .rs-actions{display:flex;gap:9px;width:100%;max-width:760px;margin:12px auto 0}
 .rs-actions button{flex:1;padding:14px 6px;border:0;border-radius:25px;background:#334155;color:#fff;font-weight:bold;font-size:11px}
 .rs-actions #rsSave{background:#16a34a}
 .rs-help{max-width:760px;margin:12px auto;color:#cbd5e1;font-size:10px;line-height:1.5}
-@media(max-width:380px){.rs-filters button{font-size:9px}.rs-actions button{font-size:10px}}

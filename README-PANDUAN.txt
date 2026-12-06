@@ -1,31 +1,33 @@
-RUSTSCAN AI SUPER - UPDATE V1.1
+RUSTSCAN AI SUPER - FIX EDITOR V1.2
 HAK CIPTA RUSTAM, S.E.
 
-PAKET PATCH AMAN:
-- scanner.js (ganti file scanner.js lama)
-- scanner.css (tambahkan file baru di root repository)
+Mengapa patch ini dibuat:
+Versi sebelumnya memasang event listener penangkap (capture) pada input kamera/galeri.
+Jika alur event tidak berjalan seperti yang diharapkan, editor tidak terbuka. V1.2
+menggunakan satu alur langsung: app.js menerima file foto lalu memanggil
+window.RustScanOpenEditor(file) dari scanner.js.
 
-CARA MEMASANG DI GITHUB:
-1. Buka repository RUSTSCAN.
-2. Klik Add file > Upload files.
-3. Upload scanner.js (pilih Replace jika diminta) dan scanner.css.
-4. Klik Commit changes.
-5. Tunggu GitHub Pages memperbarui situs.
-6. Buka situs di HP, refresh halaman. Jika masih versi lama, tutup tab dan buka ulang.
+CARA PASANG:
+1. Cadangkan/unduh repository GitHub terlebih dahulu.
+2. Ekstrak ZIP ini.
+3. Upload dan timpa scanner.js serta app.js pada root repository.
+4. Upload scanner.css sebagai file baru (atau timpa jika sudah ada).
+5. Commit changes.
+6. Tunggu GitHub Pages memperbarui situs.
+7. Di HP, tutup tab situs lalu buka lagi. Jika perlu bersihkan cache situs atau lakukan refresh.
 
-CARA UJI:
-1. Tekan MULAI SCAN. Kamera akan terbuka seperti sebelumnya.
-2. Ambil foto dokumen.
-3. Editor akan tampil dengan empat titik hijau.
-4. Geser setiap titik ke sudut kertas.
-5. Pilih Original/Warna/Grayscale/Hitam Putih.
-6. Tekan POTONG & SIMPAN.
-7. Hasilnya muncul di Dokumen Saya.
+PENTING:
+index.html tetap menggunakan urutan:
+<script src="scanner.js"></script>
+<script src="pdf.js"></script>
+<script src="app.js"></script>
+Jangan menambahkan pemanggilan scanner.js kedua kali.
 
-CATATAN:
-- Kode ini mempertahankan index.html, app.js, style.css, pdf.js dan database lama.
-- Crop perspektif dan filter diproses di perangkat, tanpa CDN.
-- Titik awal mengikuti batas foto, belum mendeteksi tepi kertas otomatis secara penuh.
-  Untuk hasil baik, sesuaikan keempat titik secara manual.
-- Fitur OCR offline dan PDF multi-halaman belum termasuk patch ini.
-- Uji di HP setelah GitHub Pages selesai diperbarui.
+UJI:
+- Tekan MULAI SCAN, ambil foto.
+- Editor harus muncul.
+- Geser empat titik, pilih filter, lalu POTONG & SIMPAN.
+- Hasil masuk ke Dokumen Saya.
+
+Jika editor tetap tidak muncul, kirim screenshot pesan yang muncul atau console error.
+Patch ini tidak mengubah index.html dan tidak menghapus database lokal.
