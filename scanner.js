@@ -1,14 +1,28 @@
-/* RUSTSCAN AI SUPER - EDITOR FIX V1.2 */
+/* RUSTSCAN AI SUPER - EDITOR FIX V1.3 */
 (function () {
   let imageNow = null, points = [], filterNow = "original", dragIndex = -1;
   let canvas, ctx, svg, polygon, editor;
 
   function initEditor() {
-    if (document.getElementById("rsEditor")) return;
+    // Jika elemen pernah dibuat sebelumnya, gunakan kembali referensinya.
+    const existing = document.getElementById("rsEditor");
+    if (existing) {
+      editor = existing;
+      canvas = editor.querySelector("#rsCanvas");
+      ctx = canvas && canvas.getContext("2d", { willReadFrequently: true });
+      svg = editor.querySelector("#rsOverlay");
+      polygon = editor.querySelector("#rsPolygon");
+      if (!canvas || !ctx || !svg || !polygon) {
+        editor.remove();
+        editor = canvas = ctx = svg = polygon = null;
+      } else {
+        return;
+      }
+    }
 
     const css = document.createElement("link");
     css.rel = "stylesheet";
-    css.href = "scanner.css?v=1.2";
+    css.href = "scanner.css?v=1.3";
     document.head.appendChild(css);
 
     editor = document.createElement("section");
@@ -72,8 +86,25 @@
         points = [{x:.025,y:.025},{x:.975,y:.025},{x:.975,y:.975},{x:.025,y:.975}];
         filterNow = "original";
         editor.querySelectorAll("[data-filter]").forEach(b => b.classList.toggle("selected", b.dataset.filter === "original"));
+        // Inline fallback memastikan editor tetap tampil walau CSS eksternal terlambat/gagal.
         editor.classList.add("visible");
-        requestAnimationFrame(() => { layout(); resolve(); });
+        editor.style.setProperty("display", "flex", "important");
+        editor.style.setProperty("position", "fixed", "important");
+        editor.style.setProperty("inset", "0", "important");
+        editor.style.setProperty("z-index", "2147483000", "important");
+        editor.style.setProperty("flex-direction", "column", "important");
+        editor.style.setProperty("background", "#0b1728", "important");
+        editor.style.setProperty("color", "#ffffff", "important");
+        editor.style.setProperty("overflow", "auto", "important");
+        requestAnimationFrame(() => {
+          try {
+            layout();
+            console.info("RUSTSCAN: Crop Editor tampil", canvas.width, canvas.height);
+            resolve();
+          } catch (err) {
+            reject(err);
+          }
+        });
         URL.revokeObjectURL(url);
       };
       photo.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Foto tidak dapat dibaca oleh browser.")); };
@@ -82,7 +113,10 @@
   }
 
   function closeEditor() {
-    if (editor) editor.classList.remove("visible");
+    if (editor) {
+      editor.classList.remove("visible");
+      editor.style.removeProperty("display");
+    }
     imageNow = null;
   }
 

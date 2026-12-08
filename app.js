@@ -2,17 +2,36 @@ const DB_NAME = "RUSTSCAN_DB";
 const STORE_NAME = "documents";
 let db;
 
-document.addEventListener("DOMContentLoaded", async () => {
-  try {
-    db = await openDatabase();
-    await refreshDocuments();
-  } catch (error) {
-    console.error(error);
-    document.getElementById("documentCount").textContent = "Penyimpanan tidak dapat dibuka.";
+function initRustScanApp() {
+  // Pasang event kamera/galeri SEGERA; jangan menunggu IndexedDB.
+  const camera = document.getElementById("cameraInput");
+  const gallery = document.getElementById("galleryInput");
+  if (camera && !camera.dataset.rsBound) {
+    camera.addEventListener("change", handleImageSelection);
+    camera.dataset.rsBound = "1";
   }
-  document.getElementById("cameraInput").addEventListener("change", handleImageSelection);
-  document.getElementById("galleryInput").addEventListener("change", handleImageSelection);
-});
+  if (gallery && !gallery.dataset.rsBound) {
+    gallery.addEventListener("change", handleImageSelection);
+    gallery.dataset.rsBound = "1";
+  }
+
+  // Database dimuat terpisah agar kegagalan database tidak mematikan pemilihan foto.
+  (async () => {
+    try {
+      db = await openDatabase();
+      await refreshDocuments();
+    } catch (error) {
+      console.error("RUSTSCAN database:", error);
+      const count = document.getElementById("documentCount");
+      if (count) count.textContent = "Penyimpanan tidak dapat dibuka.";
+    }
+  })();
+}
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initRustScanApp, { once: true });
+} else {
+  initRustScanApp();
+}
 
 function openDatabase() {
   return new Promise((resolve, reject) => {
@@ -41,6 +60,7 @@ async function handleImageSelection(event) {
     return;
   }
   try {
+    console.info("RUSTSCAN: membuka Crop Editor", file.name, file.type, file.size);
     await window.RustScanOpenEditor(file);
   } catch (error) {
     console.error("RUSTSCAN editor error:", error);
@@ -85,4 +105,4 @@ function showPDF(){alert("Pilih tombol PDF pada dokumen tersimpan untuk membuat 
 function showOCR(){alert("Modul OCR offline akan ditambahkan pada tahap berikutnya.");}
 function showWord(){alert("Ekspor Word akan diaktifkan setelah modul OCR tersedia.");}
 function showExcel(){alert("Ekspor Excel akan dikembangkan pada tahap berikutnya.");}
-function showAbout(){alert("RUSTSCAN AI SUPER V1.2\\nPerbaikan alur editor scanner.\\nHAK CIPTA RUSTAM, S.E.");}
+function showAbout(){alert("RUSTSCAN AI SUPER V1.3\\nPerbaikan pemanggilan Crop Editor.\\nHAK CIPTA RUSTAM, S.E.");}

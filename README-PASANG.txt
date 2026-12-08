@@ -1,30 +1,24 @@
-RUSTSCAN AI SUPER - ICON PACK
+RUSTSCAN AI SUPER - FIX EDITOR V1.3
 HAK CIPTA RUSTAM, S.E.
 
-Isi:
-- icons/: master icon 1024 dan 512 px
-- android/: launcher PNG berbagai ukuran
-- web/: icon PWA, Apple touch icon, favicon PNG dan ICO
+Tujuan:
+- Memasang event kamera/galeri sebelum menunggu IndexedDB.
+- Memperkuat inisialisasi Crop Editor.
+- Menggunakan kembali elemen editor jika sudah ada.
+- Memaksa editor tampil dengan inline style sebagai fallback CSS.
+- Menambahkan log diagnostik di console.
 
-Pemasangan GitHub:
-1. Buat folder assets pada repository jika belum ada.
-2. Upload isi folder web ke assets/.
-3. Tambahkan di <head> index.html:
-<link rel="icon" href="assets/favicon.ico">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-4. Pastikan manifest.json memuat:
-{
- "name":"RUSTSCAN AI SUPER",
- "short_name":"RUSTSCAN",
- "start_url":"./",
- "display":"standalone",
- "background_color":"#f1f5f9",
- "theme_color":"#102b50",
- "icons":[
-  {"src":"assets/icon-192.png","sizes":"192x192","type":"image/png"},
-  {"src":"assets/icon-512.png","sizes":"512x512","type":"image/png"}
- ]
-}
+CARA PASANG:
+1. Cadangkan repository GitHub terlebih dahulu.
+2. Upload dan timpa app.js, scanner.js, dan scanner.css di root repository.
+3. Commit changes.
+4. Pastikan index.html memanggil file dengan urutan:
+   <script src="scanner.js?v=1.3"></script>
+   <script src="pdf.js"></script>
+   <script src="app.js?v=1.3"></script>
+5. Buka situs di tab Samaran/Incognito lalu uji kamera dan galeri.
 
-Catatan: ikon Android PNG ini adalah launcher standar. Adaptive icon Android
-membutuhkan foreground/background terpisah dan akan kita siapkan saat proyek APK dibuat.
+CATATAN:
+- Jangan menghapus database atau dokumen yang tersimpan.
+- V1.3 memperbaiki pemanggilan dan tampilan editor; deteksi sudut otomatis (Auto Crop) belum ditambahkan.
+- Jika editor masih tidak muncul, kirim screenshot pesan kesalahan atau console log.
